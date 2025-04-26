@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprouttie - Make Learning Fun for Kids</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <style>
+        .bg-sprouttie-green {
+            background-color: #c3d388;
+        }
+        .text-sprouttie-green {
+            color: #c3d388;
+        }
+        .border-sprouttie-green {
+            border-color: #c3d388;
+        }
+        .hover\:bg-sprouttie-green-dark:hover {
+            background-color: #b3c378;
+        }
+        .hover\:text-sprouttie-green:hover {
+            color: #c3d388;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-gray-900">
+                    <img src="images/sprouttie-mascot.png" alt="Sprouttie Mascot" width="40" height="40" class="mr-2">
+                    <span class="text-sprouttie-green">Sprouttie</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="features.html" class="text-gray-600 hover:text-gray-900">Features</a>
+                <a href="pricing.html" class="text-gray-600 hover:text-gray-900">Pricing</a>
+                <a href="how-it-works.html" class="text-gray-600 hover:text-gray-900">How It Works</a>
+                <a href="blog.html" class="text-gray-600 hover:text-gray-900">Blog</a>
+                <a href="https://app.sprouttie.com/login" class="text-gray-600 hover:text-gray-900">Log in</a>
+                <a href="https://app.sprouttie.com/signup" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white px-6 py-2 rounded-md font-medium transition-colors">Get Started</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden py-4 px-4 bg-white border-t border-gray-100">
+            <div class="flex flex-col space-y-3">
+                <a href="features.html" class="text-gray-600 hover:text-gray-900 py-2">Features</a>
+                <a href="pricing.html" class="text-gray-600 hover:text-gray-900 py-2">Pricing</a>
+                <a href="how-it-works.html" class="text-gray-600 hover:text-gray-900 py-2">How It Works</a>
+                <a href="blog.html" class="text-gray-600 hover:text-gray-900 py-2">Blog</a>
+                <a href="https://app.sprouttie.com/login" class="text-gray-600 hover:text-gray-900 py-2">Log in</a>
+                <a href="https://app.sprouttie.com/signup" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white py-2 px-4 rounded-md font-medium transition-colors inline-block">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Organize Flashcards for Your Child's Learning Journey</h1>
+                <p class="text-xl text-gray-600 mb-10">A smart system designed for parents to easily organize flashcards, generate printable PDFs, and create engaging AI stories using the words your child is learning.</p>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <a href="https://app.sprouttie.com/signup" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white px-6 py-3 rounded-md font-medium transition-colors flex items-center">
+                        Start Your Journey
+                        <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <a href="#how-it-works" class="bg-white text-gray-800 border border-gray-200 hover:bg-gray-50 px-6 py-3 rounded-md font-medium transition-colors">
+                        See How It Works
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Features That Make Learning Fun</h2>
+                <p class="text-xl text-gray-600">Discover all the ways Sprouttie helps parents make learning more effective and enjoyable.</p>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <!-- Feature 1 -->
+                <div class="flex flex-col md:flex-row items-center mb-20">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <div class="bg-green-50 text-sprouttie-green w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Flashcard Organization System</h3>
+                        <p class="text-lg text-gray-600 mb-6">Our intuitive flashcard organizer helps you create, categorize, and manage your child's vocabulary words in one convenient place.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Create custom categories for different subjects</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Track progress with visual indicators</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Search and filter options for quick access</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-200 rounded-lg p-4 aspect-video flex items-center justify-center">
+                            <div class="text-gray-400">
+                                <svg class="h-20 w-20 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                                </svg>
+                                <p>Flashcard Organization Interface</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="flex flex-col md:flex-row-reverse items-center mb-20">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pl-8">
+                        <div class="bg-green-50 text-sprouttie-green w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">AI Story Generation</h3>
+                        <p class="text-lg text-gray-600 mb-6">Turn vocabulary words into engaging stories that follow children's book best practices, making learning fun and memorable.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Customize story themes and characters</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Age-appropriate content for different reading levels</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Illustrations prompts for visual learning</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-200 rounded-lg p-4 aspect-video flex items-center justify-center">
+                            <div class="text-gray-400">
+                                <svg class="h-20 w-20 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                                </svg>
+                                <p>Story Generation Interface</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                        <div class="bg-green-50 text-sprouttie-green w-16 h-16 rounded-lg flex items-center justify-center mb-6">
+                            <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4">Progress Tracking</h3>
+                        <p class="text-lg text-gray-600 mb-6">Monitor your child's vocabulary development with detailed analytics and insights.</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Visual progress charts and graphs</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Word mastery indicators</span>
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Personalized recommendations for further learning</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="md:w-1/2">
+                        <div class="bg-gray-200 rounded-lg p-4 aspect-video flex items-center justify-center">
+                            <div class="text-gray-400">
+                                <svg class="h-20 w-20 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                </svg>
+                                <p>Progress Tracking Interface</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600">Choose the perfect plan to support your child's learning journey.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-gray-50 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Free</h3>
+                        <p class="text-gray-600 mb-6">Get started with the basics</p>
+                        <div class="text-3xl font-bold mb-6">$0<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Flashcard organization system</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Limited to 100 flashcards</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Access sample stories</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=free" class="bg-white text-gray-800 border border-gray-200 hover:bg-gray-50 w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Print Plan -->
+                <div class="bg-gray-50 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Print Plan</h3>
+                        <p class="text-gray-600 mb-6">Perfect for offline studying</p>
+                        <div class="text-3xl font-bold mb-6">$1<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Everything in Free</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Printable PDF Flashcards</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>PDF export formats</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=print" class="bg-white text-gray-800 border border-gray-200 hover:bg-gray-50 w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Print Your Cards
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pro Sprout Plan -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md relative border-2 border-sprouttie-green transform scale-105 z-10">
+                    <div class="absolute top-0 right-0 bg-sprouttie-green text-white px-4 py-1 text-sm">Most Popular</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Pro Sprout</h3>
+                        <p class="text-gray-600 mb-6">Unlock full learning potential</p>
+                        <div class="text-3xl font-bold mb-6">$3<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Everything in Print Plan</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Unlimited Story Generation</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Save Flash History</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Collaboration with other parents</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=pro" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Grow with Pro
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-8">
+                <a href="pricing.html" class="inline-flex items-center text-sprouttie-green hover:text-sprouttie-green-dark font-medium">
+                    View full plan comparison
+                    <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">How Sprouttie Works</h2>
+                <p class="text-xl text-gray-600">A simple, effective approach to boost your child's vocabulary and learning.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto">
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/3 flex justify-center mb-8 md:mb-0">
+                        <div class="bg-sprouttie-green text-white w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold">
+                            1
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 md:pl-8">
+                        <h3 class="text-2xl font-bold mb-3">Create Your Flashcard Collection</h3>
+                        <p class="text-gray-600">Start by adding vocabulary words your child is learning. Organize them by subject, grade level, or any category that works for your family.</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/3 flex justify-center mb-8 md:mb-0 md:order-2">
+                        <div class="bg-sprouttie-green text-white w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold">
+                            2
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 md:pr-8 md:order-1">
+                        <h3 class="text-2xl font-bold mb-3">Generate Learning Materials</h3>
+                        <p class="text-gray-600">Use your collection to create various learning materials tailored to your child's needs and interests, including printable flashcards and engaging stories.</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center mb-16">
+                    <div class="md:w-1/3 flex justify-center mb-8 md:mb-0">
+                        <div class="bg-sprouttie-green text-white w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold">
+                            3
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 md:pl-8">
+                        <h3 class="text-2xl font-bold mb-3">Practice and Learn</h3>
+                        <p class="text-gray-600">Use the generated materials to help your child practice their vocabulary in engaging ways that make learning fun and effective.</p>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/3 flex justify-center mb-8 md:mb-0 md:order-2">
+                        <div class="bg-sprouttie-green text-white w-20 h-20 rounded-full flex items-center justify-center text-2xl font-bold">
+                            4
+                        </div>
+                    </div>
+                    <div class="md:w-2/3 md:pr-8 md:order-1">
+                        <h3 class="text-2xl font-bold mb-3">Track Progress</h3>
+                        <p class="text-gray-600">Monitor your child's learning journey with our intuitive tracking tools to celebrate achievements and identify areas for growth.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="how-it-works.html" class="inline-flex items-center text-sprouttie-green hover:text-sprouttie-green-dark font-medium">
+                    Learn more about how Sprouttie works
+                    <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">What Parents Are Saying</h2>
+                <p class="text-xl text-gray-600">See how other families are using Sprouttie to enhance their children's learning.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Testimonial 1 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 text-sprouttie-green rounded-full w-12 h-12 flex items-center justify-center mr-4">SL</div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Sarah L.</h3>
+                            <p class="text-gray-600">Parent of a preschooler</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"We started with just 5 words a week for my 4-year-old. I created flashcards with Sprouttie, printed them out, and we practiced daily. The AI stories were a game-changer—she loved hearing her vocabulary words in a fun story about a magical garden."</p>
+                    <p class="text-gray-700">"After 3 months, her vocabulary has expanded dramatically, and she gets excited whenever it's 'Sprouttie time.' The progress tracking helps us celebrate her accomplishments together."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gray-50 p-8 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-6">
+                        <div class="bg-green-100 text-sprouttie-green rounded-full w-12 h-12 flex items-center justify-center mr-4">MJ</div>
+                        <div>
+                            <h3 class="text-xl font-semibold">Michael J.</h3>
+                            <p class="text-gray-600">Parent of a kindergartener</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"My son's teacher sends home a weekly word list. I add them to Sprouttie every Monday, generate a custom story by Tuesday, and print flashcards for daily practice. By Friday's spelling test, he's confident and prepared."</p>
+                    <p class="text-gray-700">"The PDF generation feature saves me at least an hour of prep time each week, and the stories make practicing fun instead of a chore. His teacher has noticed the improvement!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-16 bg-sprouttie-green text-white">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Ready to enhance your child's learning?</h2>
+            <p class="text-xl mb-8 max-w-3xl mx-auto">Join thousands of parents who are using Sprouttie to make learning more effective and enjoyable.</p>
+            <a href="https://app.sprouttie.com/signup" class="bg-white text-sprouttie-green hover:bg-gray-100 px-8 py-3 rounded-md font-semibold inline-flex items-center">
+                Start Free Trial
+                <svg class="ml-2 h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <a href="index.html" class="text-xl font-bold mb-4 inline-block flex items-center">
+                        <img src="images/sprouttie-mascot.png" alt="Sprouttie Logo" class="h-8 mr-2">
+                        <span>Sprouttie</span>
+                    </a>
+                    <p class="text-gray-400">Making learning more effective and enjoyable through smart flashcards and stories.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Product</h4>
+                    <ul class="space-y-2">
+                        <li><a href="features.html" class="text-gray-400 hover:text-white">Features</a></li>
+                        <li><a href="pricing.html" class="text-gray-400 hover:text-white">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Use Cases</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Roadmap</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Resources</h4>
+                    <ul class="space-y-2">
+                        <li><a href="blog.html" class="text-gray-400 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Support</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Community</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-lg mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Privacy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">© 2025 Sprouttie. All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path>
+                        </svg>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                menuIcon.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            } else {
+                mobileMenu.classList.add('hidden');
+                menuIcon.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            }
+        }
+    </script>
+</body>
+</html>

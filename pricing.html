@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sprouttie Pricing - Simple, Transparent Plans</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css">
+    <style>
+        .bg-sprouttie-green {
+            background-color: #c3d388;
+        }
+        .text-sprouttie-green {
+            color: #c3d388;
+        }
+        .border-sprouttie-green {
+            border-color: #c3d388;
+        }
+        .hover\:bg-sprouttie-green-dark:hover {
+            background-color: #b3c378;
+        }
+        .hover\:text-sprouttie-green:hover {
+            color: #c3d388;
+        }
+        body {
+            font-family: Helvetica, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <nav class="bg-white shadow-sm py-4">
+        <div class="container mx-auto px-4 md:px-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <a href="index.html" class="flex items-center text-xl font-bold text-gray-900">
+                    <img src="images/sprouttie-mascot.png" alt="Sprouttie Mascot" width="40" height="40" class="mr-2">
+                    <span class="text-sprouttie-green">Sprouttie</span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="features.html" class="text-gray-600 hover:text-gray-900">Features</a>
+                <a href="pricing.html" class="text-gray-600 hover:text-gray-900">Pricing</a>
+                <a href="how-it-works.html" class="text-gray-600 hover:text-gray-900">How It Works</a>
+                <a href="blog.html" class="text-gray-600 hover:text-gray-900">Blog</a>
+                <a href="https://app.sprouttie.com/login" class="text-gray-600 hover:text-gray-900">Log in</a>
+                <a href="https://app.sprouttie.com/signup" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white px-6 py-2 rounded-md font-medium transition-colors">Get Started</a>
+            </div>
+            <div class="md:hidden">
+                <button class="text-gray-600 hover:text-gray-900 focus:outline-none" onclick="toggleMobileMenu()">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="menuIcon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden py-4 px-4 bg-white border-t border-gray-100">
+            <div class="flex flex-col space-y-3">
+                <a href="features.html" class="text-gray-600 hover:text-gray-900 py-2">Features</a>
+                <a href="pricing.html" class="text-gray-600 hover:text-gray-900 py-2">Pricing</a>
+                <a href="how-it-works.html" class="text-gray-600 hover:text-gray-900 py-2">How It Works</a>
+                <a href="blog.html" class="text-gray-600 hover:text-gray-900 py-2">Blog</a>
+                <a href="https://app.sprouttie.com/login" class="text-gray-600 hover:text-gray-900 py-2">Log in</a>
+                <a href="https://app.sprouttie.com/signup" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white py-2 px-4 rounded-md font-medium transition-colors inline-block">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 md:py-20 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Simple, Transparent Pricing</h1>
+                <p class="text-xl text-gray-600 mb-8">Choose the perfect plan to support your child's learning journey. No hidden fees, cancel anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Grid Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Free Plan -->
+                <div class="bg-gray-50 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Free</h3>
+                        <p class="text-gray-600 mb-6">Get started with the basics</p>
+                        <div class="text-3xl font-bold mb-6">$0<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Flashcard organization system</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Limited to 100 flashcards</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Access sample stories</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=free" class="bg-white text-gray-800 border border-gray-200 hover:bg-gray-50 w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Get Started
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Print Plan -->
+                <div class="bg-gray-50 rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Print Plan</h3>
+                        <p class="text-gray-600 mb-6">Perfect for offline studying</p>
+                        <div class="text-3xl font-bold mb-6">$1<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Everything in Free</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Printable PDF Flashcards</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>PDF export formats</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=print" class="bg-white text-gray-800 border border-gray-200 hover:bg-gray-50 w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Print Your Cards
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Pro Sprout Plan -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-md relative border-2 border-sprouttie-green transform scale-105 z-10">
+                    <div class="absolute top-0 right-0 bg-sprouttie-green text-white px-4 py-1 text-sm">Most Popular</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-4">Pro Sprout</h3>
+                        <p class="text-gray-600 mb-6">Unlock full learning potential</p>
+                        <div class="text-3xl font-bold mb-6">$3<span class="text-lg text-gray-500 font-normal">/mo</span></div>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Everything in Print Plan</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Unlimited Story Generation</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Save Flash History</span>
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="h-5 w-5 mr-2 text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span>Collaboration with other parents</span>
+                            </li>
+                        </ul>
+                        <a href="https://app.sprouttie.com/signup?plan=pro" class="bg-sprouttie-green hover:bg-sprouttie-green-dark text-white w-full py-2 rounded-md font-medium transition-colors flex justify-center">
+                            Grow with Pro
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Comparison -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <h2 class="text-3xl font-bold mb-4">Compare Features</h2>
+                <p class="text-xl text-gray-600">See exactly what's included in each plan to find the perfect fit.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="py-4 px-6 text-left font-semibold text-gray-900 border-b">Features</th>
+                                <th class="py-4 px-6 text-center font-semibold text-gray-900 border-b">Free</th>
+                                <th class="py-4 px-6 text-center font-semibold text-gray-900 border-b">Print Plan</th>
+                                <th class="py-4 px-6 text-center font-semibold text-sprouttie-green border-b border-sprouttie-green">Pro Sprout</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Basic Features -->
+                            <tr>
+                                <td class="py-3 px-6 border-b font-medium">Flashcard Organization</td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                            </tr>
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-6 border-b font-medium">Word Categories</td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-6 border-b font-medium">Flashcard Limit</td>
+                                <td class="py-3 px-6 border-b text-center">100</td>
+                                <td class="py-3 px-6 border-b text-center">100</td>
+                                <td class="py-3 px-6 border-b text-center">Unlimited</td>
+                            </tr>
+                            
+                            <!-- PDF Features -->
+                            <tr class="bg-gray-50">
+                                <td class="py-3 px-6 border-b font-medium">PDF Generation</td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                    </svg>
+                                </td>
+                                <td class="py-3 px-6 border-b text-center">
+                                    <svg class="h-5 w-5 mx-auto text-sprouttie-green" fill="none" stroke="currentColor" view
