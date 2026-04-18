@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Research Behind Sprouttie — Learning Consistency, Cognitive Load & Early Retention</title>
+  <meta name="description" content="The science behind why Sprouttie works — learning consistency, cognitive load theory, habit formation, multilingual exposure, and design principles for early childhood.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --green: #c3d388;
+      --green-dark: #b3c378;
+      --green-deep: #3a6b35;
+      --green-light: #eef3d4;
+      --cream: #faf9f6;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    body { font-family: 'Inter', Helvetica, Arial, sans-serif; background: var(--cream); color: var(--text); }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2rem; background: white; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+    }
+    .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; font-weight: 700; font-size: 1.2rem; color: var(--text); }
+    .logo img { width: 36px; height: 36px; }
+    .logo span { color: var(--green-deep); }
+    .nav-links { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-links a { font-size: 0.875rem; color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { background: var(--green-deep) !important; color: white !important; padding: 0.5rem 1.1rem; border-radius: 6px; font-weight: 600 !important; }
+
+    .hero { max-width: 760px; margin: 0 auto; padding: 4rem 2rem 3rem; }
+    .hero-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .hero h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 1.25rem; }
+    .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.75; }
+    .toc { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem 1.75rem; margin-top: 2.5rem; }
+    .toc h3 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.75rem; }
+    .toc ol { padding-left: 1.2rem; }
+    .toc li { font-size: 0.88rem; padding: 0.25rem 0; }
+    .toc li a { color: var(--green-deep); text-decoration: none; }
+    .toc li a:hover { text-decoration: underline; }
+
+    article { max-width: 760px; margin: 0 auto; padding: 0 2rem 4rem; }
+    .research-section { margin-bottom: 3.5rem; padding-top: 1rem; }
+    .research-section h2 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 0.6rem; color: var(--text); }
+    .research-section h3 { font-size: 1.05rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--text); }
+    .research-section p { font-size: 0.97rem; color: #3d3d3d; line-height: 1.85; margin-bottom: 0.9rem; }
+    .research-section ul, .research-section ol { padding-left: 1.4rem; margin-bottom: 1rem; }
+    .research-section li { font-size: 0.95rem; color: #3d3d3d; line-height: 1.75; margin-bottom: 0.35rem; }
+
+    .callout {
+      background: var(--green-light); border-left: 3px solid var(--green-deep);
+      border-radius: 0 8px 8px 0; padding: 1rem 1.25rem; margin: 1.5rem 0;
+      font-size: 0.92rem; color: var(--green-deep); line-height: 1.7;
+    }
+
+    .principle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .principle-card { background: white; border: 1px solid var(--border); border-radius: 10px; padding: 1.25rem; }
+    .principle-card h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 0.35rem; color: var(--green-deep); }
+    .principle-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+    .color-item { display: flex; gap: 0.75rem; align-items: flex-start; }
+    .color-swatch { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; border: 1px solid var(--border); }
+    .color-item h5 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.15rem; }
+    .color-item p { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0; }
+
+    .cta-section { background: var(--green-deep); text-align: center; padding: 4rem 2rem; }
+    .cta-section h2 { font-size: 1.8rem; font-weight: 800; color: white; margin-bottom: 0.75rem; }
+    .cta-section p { font-size: 1rem; color: rgba(255,255,255,0.75); margin-bottom: 2rem; }
+    .cta-btn { display: inline-block; background: white; color: var(--green-deep); font-weight: 700; font-size: 1rem; padding: 0.9rem 2rem; border-radius: 8px; text-decoration: none; }
+
+    footer { text-align: center; padding: 1.5rem; font-size: 0.78rem; color: #9ca3af; border-top: 1px solid var(--border); background: white; }
+    footer a { color: #9ca3af; text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero, article { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="images/sprouttie-mascot.png" alt="Sprouttie" onerror="this.style.display='none'">
+      <span>Sprouttie</span>
+    </a>
+    <div class="nav-links">
+      <a href="features.html">Features</a>
+      <a href="about.html">About</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="waitlist.html" class="nav-cta">Join Waitlist</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <p class="hero-meta">Research &amp; Design Rationale · Sprouttie</p>
+    <h1>Learning Consistency, Cognitive Load, and Early Retention: Key Insights Behind Sprouttie</h1>
+    <p class="hero-sub">Sprouttie isn't built on guesswork. Every design decision — from the 5-minute session length to the printable card format — is grounded in research on how young children learn, retain, and build language confidence over time.</p>
+    <div class="toc">
+      <h3>In this article</h3>
+      <ol>
+        <li><a href="#why">Why this page exists</a></li>
+        <li><a href="#consistency">Consistency vs. Intensity in early learning</a></li>
+        <li><a href="#cognitive">Cognitive load and decision fatigue</a></li>
+        <li><a href="#habit">Habit formation and neuroplasticity</a></li>
+        <li><a href="#screen">Screen time and learning conflict</a></li>
+        <li><a href="#multilingual">Multilingual exposure and language proficiency</a></li>
+        <li><a href="#principles">Summary: design principles informed by research</a></li>
+        <li><a href="#visual">Colour and visual design rationale</a></li>
+      </ol>
+    </div>
+  </div>
+
+  <article>
+    <hr class="divider">
+
+    <div class="research-section" id="why">
+      <h2>💡 Why This Page Exists</h2>
+      <p>Parents who use Sprouttie often ask: "Is this actually effective? Or is it just pretty flashcards?" Fair question. This page is our answer.</p>
+      <p>We've compiled the key research insights that shaped how Sprouttie works — not to overwhelm you with citations, but to give you confidence that the approach is sound.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="consistency">
+      <h2>📅 Consistency vs. Intensity in Early Learning</h2>
+      <p>One of the most replicated findings in early childhood education is that <strong>frequency matters more than duration</strong>. A child who reviews 5 words for 5 minutes daily will retain more than one who reviews 35 words for 35 minutes once a week.</p>
+      <h3>Why short sessions work</h3>
+      <p>Young children's working memory is limited. Short, focused sessions prevent cognitive overload and allow for spaced repetition — reviewing material at increasing intervals to move it into long-term memory.</p>
+      <div class="callout">
+        <strong>Sprouttie design implication:</strong> Sessions are intentionally short — 5 to 10 minutes. The system is built to make it easy to show up daily, not to maximise content per session.
+      </div>
+      <h3>The consistency advantage</h3>
+      <p>Research on the "forgetting curve" (Ebbinghaus) shows that without review, humans forget approximately 70% of new information within 24 hours. Regular, brief reviews interrupt this curve and dramatically increase retention.</p>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="cognitive">
+      <h2>🧠 Cognitive Load and Decision Fatigue</h2>
+      <p>Cognitive Load Theory (Sweller, 1988) proposes that working memory has a limited capacity. When parents are presented with too many choices or complex interfaces, learning suffers.</p>
+      <h3>Decision fatigue is real</h3>
+      <p>"What should I teach today?" is one of the most common reasons parents abandon home learning routines. The mental effort required to select, organise, and prepare materials is often higher than the learning session itself.</p>
+      <div class="callout">
+        <strong>Sprouttie design implication:</strong> Flashcards are generated automatically from the words you add. No lesson planning. No material preparation. One input, ready-to-use output.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="habit">
+      <h2>🔁 Habit Formation and Neuroplasticity</h2>
+      <p>Habits form through a neurological loop: cue → routine → reward (Duhigg, 2012). For home learning to stick, each element of this loop needs to be in place.</p>
+      <h3>The cue</h3>
+      <p>Consistent timing and location anchor the habit. Sprouttie is designed for natural family moments — breakfast, bedtime, the school commute — not as a separate "educational session" requiring setup.</p>
+      <h3>The routine</h3>
+      <p>The simpler the routine, the more likely it is to persist. Sprouttie's "add words → print → flash" flow takes under 10 minutes from start to finish.</p>
+      <div class="callout">
+        <strong>Sprouttie design implication:</strong> No streaks. No punishment for missed days. The system makes it easy to restart without shame — because sustainable habits survive interruption.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="screen">
+      <h2>📱 Screen Time and Learning Conflict</h2>
+      <p>WHO guidelines recommend limiting recreational screen time for children under 5 to less than 1 hour per day. Most educational apps compete for attention with entertainment apps on the same device.</p>
+      <h3>Why print is an advantage</h3>
+      <p>Printed flashcards remove device mediation entirely. The tactile experience of handling cards and the absence of notifications are associated with better focus and recall across multiple studies on paper vs. screen reading.</p>
+      <div class="callout">
+        <strong>Sprouttie design implication:</strong> Sprouttie is a digital tool that produces analogue outputs. The app does the work; the learning happens offline. This is intentional.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="multilingual">
+      <h2>🌏 Multilingual Exposure and Early Language Proficiency</h2>
+      <p>Children have a remarkable capacity for language acquisition during early childhood — the "critical period" (Lenneberg, 1967). Exposure to multiple languages before age 7 is associated with stronger phonological awareness, greater cognitive flexibility, and lifelong language advantage.</p>
+      <h3>Heritage language loss in Singapore</h3>
+      <p>Singapore's language landscape is unique: English dominates formal education, but Mandarin, Cantonese, Hokkien, and Malay are spoken across generations. Research shows heritage language attrition accelerates once children enter school and English becomes the default social language.</p>
+      <h3>The role of parents</h3>
+      <p>Studies show parental input is the most significant predictor of heritage language maintenance. Even parents who don't consider themselves fluent have a meaningful positive impact through consistent exposure — songs, stories, and everyday vocabulary.</p>
+      <div class="callout">
+        <strong>Sprouttie design implication:</strong> Sprouttie is built for parents who are learning alongside their child. Hanyu Pinyin and Jyutping guides are included because we don't assume parental fluency — and we don't think that should be a barrier.
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="principles">
+      <h2>📋 Summary: Design Principles Informed by Research</h2>
+      <div class="principle-grid">
+        <div class="principle-card">
+          <h4>Short sessions, high frequency</h4>
+          <p>5–10 minutes daily beats 60 minutes weekly. Sessions fit into existing family routines.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Minimal decision-making</h4>
+          <p>Parents add words. Sprouttie generates everything else. No planning required.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Offline-first learning</h4>
+          <p>Printed cards remove screen competition and improve focus and tactile recall.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Guilt-free re-entry</h4>
+          <p>No streaks, no penalties. Easy to restart after any break, however long.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Pronunciation support for parents</h4>
+          <p>Pinyin and Jyutping included so parents can practise before teaching.</p>
+        </div>
+        <div class="principle-card">
+          <h4>Cultural anchoring</h4>
+          <p>Heritage language learning tied to identity, not just academic performance.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="research-section" id="visual">
+      <h2>🎨 Colour &amp; Visual Design Rationale</h2>
+      <p>Sprouttie's visual design choices are informed by research on early childhood attention, readability, and emotional response — not aesthetic preference alone.</p>
+      <h3>Why colour improves learning</h3>
+      <p>Colour has been shown to improve memory encoding and recall in educational materials (Dzulkifli &amp; Mustafar, 2013). Children are more likely to remember information presented with colour than in black and white.</p>
+      <h3>Why not too many colours</h3>
+      <p>Overstimulation through excessive colour variety increases extraneous cognitive load. Sprouttie's palette is intentionally restrained — a primary green accent, warm neutrals, and clean white space — to keep visual attention on the vocabulary content.</p>
+      <h3>The role of white space</h3>
+      <p>White space is not wasted space. For young learners, visual breathing room reduces overwhelm and signals "this is what matters." Dense layouts cause children to scan rather than focus.</p>
+
+      <div class="color-grid">
+        <div class="color-item">
+          <div class="color-swatch" style="background: #c3d388;"></div>
+          <div><h5>Sprouttie Green</h5><p>Growth, nature, calm encouragement. Associated with positive learning outcomes.</p></div>
+        </div>
+        <div class="color-item">
+          <div class="color-swatch" style="background: #faf9f6;"></div>
+          <div><h5>Warm Cream</h5><p>Softer than pure white. Reduces eye strain. Warm and inviting for extended reading.</p></div>
+        </div>
+        <div class="color-item">
+          <div class="color-swatch" style="background: #1a1a1a;"></div>
+          <div><h5>Charcoal Text</h5><p>High contrast without the harshness of pure black. Optimal readability across ages.</p></div>
+        </div>
+        <div class="color-item">
+          <div class="color-swatch" style="background: #3a6b35;"></div>
+          <div><h5>Deep Forest Green</h5><p>Used for CTAs. Commands attention without alarm. Associated with trust.</p></div>
+        </div>
+      </div>
+
+      <h3>Font theory and early learning</h3>
+      <p>Sans-serif fonts (like Inter) are consistently preferred for digital interfaces and younger readers. Clean, evenly-spaced letterforms reduce decoding effort — especially important when the vocabulary itself is the cognitive challenge.</p>
+
+      <h3>A note on the Sprouttie mascot</h3>
+      <p>Research on social learning in children (Bandura, 1977) shows that children are more engaged with content associated with a friendly character. The Sprouttie bird mascot signals "this is for you, and it's safe" — building the emotional trust that makes consistent learning possible.</p>
+    </div>
+  </article>
+
+  <section class="cta-section">
+    <h2>Ready to put the research into practice?</h2>
+    <p>Join the waitlist and be the first to try Sprouttie when we launch.</p>
+    <a href="waitlist.html" class="cta-btn">Join the Waitlist — It's Free</a>
+  </section>
+
+  <footer>
+    &copy; 2025 Sprouttie · Made with ♥ for little learners &nbsp;·&nbsp;
+    <a href="index.html">Home</a> &nbsp;·&nbsp;
+    <a href="about.html">About</a> &nbsp;·&nbsp;
+    <a href="mailto:hello@sprouttie.app">hello@sprouttie.app</a>
+  </footer>
+
+</body>
+</html>

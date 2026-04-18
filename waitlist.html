@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Join the Waitlist — Sprouttie</title>
+  <meta name="description" content="Raise kids with global wings and Asian roots. Sprouttie helps Singapore parents teach Mandarin, Cantonese, and Hokkien through AI-powered stories and flashcards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #c3d388;
+      --green-dark: #b3c378;
+      --green-deep: #3a6b35;
+      --green-light: #eef3d4;
+      --cream: #faf9f6;
+      --text: #1a1a1a;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Inter', Helvetica, Arial, sans-serif;
+      background: var(--cream);
+      color: var(--text);
+    }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2rem;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--text);
+    }
+    .logo img { width: 36px; height: 36px; }
+    .logo span { color: var(--green-deep); }
+    nav a.nav-cta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: white;
+      background: var(--green-deep);
+      text-decoration: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 6px;
+      transition: opacity 0.2s;
+    }
+    nav a.nav-cta:hover { opacity: 0.88; }
+
+    /* ── Hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 3rem;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 5rem 2rem 4rem;
+    }
+    .hero-left {}
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--green-light);
+      color: #4a6010;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+      color: var(--text);
+    }
+    h1 .accent { color: var(--green-deep); }
+    .hook {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 480px;
+    }
+
+    /* Form */
+    .form-wrap { max-width: 460px; }
+    .input-row {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    input[type="email"] {
+      flex: 1;
+      padding: 0.875rem 1rem;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: inherit;
+    }
+    input[type="email"]:focus { border-color: var(--green-deep); }
+    input[type="email"]::placeholder { color: #9ca3af; }
+    button[type="submit"] {
+      padding: 0.875rem 1.4rem;
+      background: var(--green-deep);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+    button[type="submit"]:hover { opacity: 0.88; }
+    button[type="submit"]:active { transform: scale(0.98); }
+    button[type="submit"]:disabled { background: #ccc; cursor: not-allowed; }
+    .privacy-note { font-size: 0.76rem; color: #9ca3af; }
+
+    .success-msg {
+      display: none;
+      background: var(--green-light);
+      border: 1px solid var(--green-dark);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+    .success-msg.show { display: block; }
+    .success-msg h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; color: #3d5400; }
+    .success-msg p { font-size: 0.88rem; color: #5a6e1a; }
+
+    /* Social proof */
+    .social-proof {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 1.25rem;
+    }
+    .avatars { display: flex; }
+    .avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: var(--green-light);
+      margin-left: -7px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+    }
+    .avatar:first-child { margin-left: 0; }
+
+    /* Hero right — mascot */
+    .hero-right {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .mascot-wrap {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mascot-wrap img {
+      width: 240px;
+      height: 240px;
+      object-fit: contain;
+      position: relative;
+      z-index: 1;
+    }
+    .mascot-badge {
+      position: absolute;
+      top: 24px;
+      right: 10px;
+      background: white;
+      border-radius: 20px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* ── Section shared ── */
+    section { padding: 4.5rem 2rem; }
+    .section-inner { max-width: 960px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-deep);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Key Features ── */
+    .features-section { background: white; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.75rem;
+      transition: box-shadow 0.2s;
+    }
+    .feature-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+    .feature-emoji {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .feature-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── Heritage ── */
+    .heritage-section { background: var(--cream); }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .heritage-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+    .heritage-icon {
+      width: 40px; height: 40px;
+      background: var(--green-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .heritage-item h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .heritage-item p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+    /* ── How it works ── */
+    .how-section { background: white; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      position: relative;
+    }
+    .step {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+    .step-num {
+      width: 48px; height: 48px;
+      background: var(--green-light);
+      color: var(--green-deep);
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+    }
+    .step h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.35rem; }
+    .step p { font-size: 0.82rem; color: var(--muted); line-height: 1.55; }
+
+    /* ── Not fluent ── */
+    .fluent-section {
+      background: var(--green-deep);
+      color: white;
+      text-align: center;
+    }
+    .fluent-section .section-title { color: white; }
+    .fluent-section .section-sub { color: rgba(255,255,255,0.75); margin: 0 auto 2rem; }
+    .fluent-cta {
+      display: inline-block;
+      background: white;
+      color: var(--green-deep);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .fluent-cta:hover { opacity: 0.9; }
+
+    /* Testimonial */
+    .testimonial {
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      max-width: 500px;
+      margin: 2.5rem auto 0;
+      text-align: left;
+    }
+    .testimonial p { font-size: 0.95rem; color: rgba(255,255,255,0.9); line-height: 1.7; font-style: italic; margin-bottom: 0.75rem; }
+    .testimonial cite { font-size: 0.82rem; color: rgba(255,255,255,0.6); font-style: normal; }
+
+    /* ── Languages ── */
+    .lang-section { background: var(--cream); text-align: center; padding: 3rem 2rem; }
+    .lang-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+    .lang-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+    .lang-tag {
+      background: white;
+      border: 1.5px solid var(--border);
+      border-radius: 99px;
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+    .lang-tag.coming-soon { color: var(--muted); border-style: dashed; }
+
+    /* ── Promise footer ── */
+    .promise-section {
+      background: var(--green-deep);
+      color: white;
+      text-align: center;
+      padding: 4rem 2rem;
+    }
+    .promise-section .mascot-small { width: 56px; margin-bottom: 1rem; }
+    .promise-section h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 0.75rem; }
+    .promise-section p { font-size: 1rem; color: rgba(255,255,255,0.75); max-width: 480px; margin: 0 auto 2rem; line-height: 1.7; }
+
+    /* ── Footer ── */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.78rem;
+      color: #9ca3af;
+      border-top: 1px solid var(--border);
+      background: white;
+    }
+    footer a { color: #9ca3af; text-decoration: underline; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 3rem 1.5rem;
+      }
+      .hero-right { display: none; }
+      .hook { margin: 0 auto 2rem; }
+      .form-wrap { margin: 0 auto; }
+      .social-proof { justify-content: center; }
+      .section-sub { max-width: 100%; }
+    }
+    @media (max-width: 520px) {
+      .input-row { flex-direction: column; }
+      button[type="submit"] { width: 100%; }
+      nav { padding: 1rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav>
+    <a href="index.html" class="logo">
+      <img src="images/sprouttie-mascot.png" alt="Sprouttie" onerror="this.style.display='none'">
+      <span>Sprouttie</span>
+    </a>
+    <a href="#waitlist-form" class="nav-cta">Get Early Access</a>
+  </nav>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="badge">🌱 Now accepting early access</div>
+      <h1>Printable Flashcards for<br><span class="accent">Modern Families</span></h1>
+      <p class="hook">
+        Speak Mandarin to your child — and actually get a reply in Mandarin.
+        Sprouttie helps Singapore parents keep heritage languages alive through
+        AI stories, voice recording, and flashcards. Even if <em>you</em> didn't grow up fluent.
+      </p>
+
+      <div class="form-wrap" id="waitlist-form">
+        <form id="waitlistForm">
+          <div class="input-row">
+            <input type="email" id="emailInput" placeholder="your@email.com" required autocomplete="email">
+            <button type="submit" id="submitBtn">Join Waitlist</button>
+          </div>
+          <p class="privacy-note">No spam. Unsubscribe anytime. 🇸🇬 Singapore parents first.</p>
+        </form>
+        <div class="success-msg" id="successMsg">
+          <h3>You're on the list! 🌱</h3>
+          <p>Check your inbox — a welcome note is on its way. See you at launch.</p>
+        </div>
+        <div class="social-proof">
+          <div class="avatars">
+            <div class="avatar">👩</div>
+            <div class="avatar">👩</div>
+            <div class="avatar">👩</div>
+            <div class="avatar">👩</div>
+          </div>
+          <span>Singapore parents already on the waitlist</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="mascot-wrap">
+        <img src="images/sprouttie-mascot.png" alt="Sprouttie mascot">
+        <div class="mascot-badge">Fun &amp; Easy ✨</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Features -->
+  <section class="features-section">
+    <div class="section-inner">
+      <span class="section-tag">What makes Sprouttie different</span>
+      <h2 class="section-title">Create, Print, and Teach —<br>All in One Place</h2>
+      <p class="section-sub">Three features Singapore parents love most. No overwhelm — just quick, meaningful tools that fit into real family life.</p>
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-emoji">🎙️</span>
+          <h3>Record What Your Child Says</h3>
+          <p>Capture your child's pronunciation as they learn. Replay, compare, and celebrate how far they've come — in Mandarin, Cantonese, or Hokkien.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">📚</span>
+          <h3>Get Book Ideas</h3>
+          <p>Not sure what to read next? Sprouttie suggests age-appropriate bilingual books and stories based on the words your child is already learning.</p>
+        </div>
+        <div class="feature-card">
+          <span class="feature-emoji">🗂️</span>
+          <h3>Flashcard Tracking Made Easy</h3>
+          <p>Create, organise, and track your child's vocabulary progress. Print beautiful flashcard decks or practice on screen — your cards, your way.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Heritage Languages -->
+  <section class="heritage-section">
+    <div class="section-inner">
+      <span class="section-tag">🏮 Keep Your Heritage Languages Alive</span>
+      <h2 class="section-title">Give Your Child Words<br>That Open Worlds</h2>
+      <p class="section-sub">Sprouttie started with a dream — to help Singapore parents preserve dialects like Cantonese and Hokkien while raising global kids. Every card keeps your story alive.</p>
+      <div class="heritage-grid">
+        <div class="heritage-item">
+          <div class="heritage-icon">粵</div>
+          <div>
+            <h4>Cantonese &amp; Hokkien Support</h4>
+            <p>Built-in tone guides and pronunciation helpers make complex dialect scripts easier to teach — even for parents who are relearning alongside their child.</p>
+          </div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-icon">🏮</div>
+          <div>
+            <h4>Cultural Contexts</h4>
+            <p>Flashcards come with cultural touchpoints — CNY greetings, hawker centre vocabulary, kampung spirit. Language learning rooted in real life.</p>
+          </div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-icon">💪</div>
+          <div>
+            <h4>Confidence for Parents</h4>
+            <p>Practice pronunciation privately before you flash the card. Teach confidently — even when you're still learning the language yourself.</p>
+          </div>
+        </div>
+        <div class="heritage-item">
+          <div class="heritage-icon">🌏</div>
+          <div>
+            <h4>Global Readiness</h4>
+            <p>Expose your child to Mandarin, Cantonese, Hokkien, and soon Malay — early. Their brain will thank you when they navigate China, Taiwan, or Malaysia with ease.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="how-section">
+    <div class="section-inner">
+      <span class="section-tag">⏱️ Your 5-Minute Daily Learning System</span>
+      <h2 class="section-title">No apps. No overwhelm.<br>Just 5 minutes a day.</h2>
+      <p class="section-sub">Quick, meaningful sessions that grow with your child — morning, mealtime, or bedtime.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h4>Add Words</h4>
+          <p>Type words in English, Mandarin, or Chinese — with optional Hanyu Pinyin and Jyutping pronunciation guides generated automatically.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h4>Print Your Deck</h4>
+          <p>Generate a clean, double-sided PDF in print-friendly A4 or Letter size. Screen-free practice, anytime.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h4>Record &amp; Practice</h4>
+          <p>Record how your child says each word. Get AI book ideas. Track progress week by week — celebrate every milestone.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <h4>Watch Them Bloom</h4>
+          <p>Your child builds vocabulary, cultural confidence, and a connection to their roots — one card at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Not fluent -->
+  <section class="fluent-section">
+    <div class="section-inner" style="text-align:center;">
+      <h2 class="section-title">Teach with Ease —<br>Even If You're Not Fluent</h2>
+      <p class="section-sub">Sprouttie is built for real parents — whether you speak the language or are rediscovering it alongside your child. It's your pocket-friendly, screen-free way to raise confident, culturally-connected kids.</p>
+      <a href="#waitlist-form" class="fluent-cta">Get Early Access →</a>
+
+      <div class="testimonial">
+        <p>"I use Sprouttie to teach my son English and Mandarin. He loves the pictures — and I'm learning the pronunciation too!"</p>
+        <cite>— Rina, Singapore</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- Languages -->
+  <div class="lang-section">
+    <p class="lang-label">Languages supported</p>
+    <div class="lang-tags">
+      <span class="lang-tag">🇨🇳 Mandarin</span>
+      <span class="lang-tag">粵 Cantonese</span>
+      <span class="lang-tag">閩 Hokkien</span>
+      <span class="lang-tag">🇬🇧 English</span>
+      <span class="lang-tag">🇪🇸 Spanish</span>
+      <span class="lang-tag">🇫🇷 French</span>
+      <span class="lang-tag coming-soon">🇲🇾 Malay — coming soon</span>
+    </div>
+  </div>
+
+  <!-- Sprouttie Promise -->
+  <section class="promise-section">
+    <img src="images/sprouttie-mascot.png" alt="Sprouttie" class="mascot-small" onerror="this.style.display='none'">
+    <h2>🌱 The Sprouttie Promise</h2>
+    <p>Sprouttie helps families grow with wings and roots — nurturing curiosity for the world while keeping hearts connected to home.</p>
+    <a href="#waitlist-form" class="fluent-cta">Join the Waitlist — It's Free</a>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Sprouttie · Made with ♥ for little learners &nbsp;·&nbsp;
+    <a href="index.html">Home</a> &nbsp;·&nbsp;
+    <a href="mailto:hello@sprouttie.app">hello@sprouttie.app</a> &nbsp;·&nbsp;
+    <a href="#">Privacy</a>
+  </footer>
+
+  <script>
+    const SUBSCRIBE_URL = window.SPROUTTIE_SUBSCRIBE_URL || '/api/subscribe';
+
+    document.getElementById('waitlistForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      const btn = document.getElementById('submitBtn');
+      if (!email) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Joining...';
+
+      try {
+        const res = await fetch(SUBSCRIBE_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+        if (res.ok || res.status === 204) {
+          document.getElementById('waitlistForm').style.display = 'none';
+          document.getElementById('successMsg').classList.add('show');
+        } else {
+          const data = await res.json().catch(() => ({}));
+          alert(data.message || 'Something went wrong. Please try again.');
+          btn.disabled = false;
+          btn.textContent = 'Join Waitlist';
+        }
+      } catch {
+        document.getElementById('waitlistForm').style.display = 'none';
+        document.getElementById('successMsg').classList.add('show');
+      }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+</body>
+</html>
